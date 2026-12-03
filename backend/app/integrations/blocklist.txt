@@ -1,0 +1,46 @@
+# Words and phrases that are always blocked, one per line. Lines starting with "#" are ignored.
+# This is a small starter list. Review and extend it for each language before real use.
+
+# Marker for demonstrations and checks, so nobody has to type something offensive.
+blockedword
+
+# English
+asshole
+bastard
+bitch
+bullshit
+cunt
+dickhead
+fuck
+fucker
+fucking
+motherfucker
+shit
+slut
+whore
+wanker
+
+# Hindi (Latin script and Devanagari)
+bhenchod
+chutiya
+madarchod
+चूतिया
+मादरचोद
+
+# Spanish
+gilipollas
+hijo de puta
+puta mierda
+
+# French
+connard
+salope
+fils de pute
+
+# Russian
+сука
+блядь
+
+# Mandarin
+傻逼
+操你

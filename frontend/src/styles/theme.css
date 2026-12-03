@@ -1,0 +1,44 @@
+/* "Garden market" theme: deep green, tomato and saffron on warm cream. */
+@theme {
+  --color-cream: #fbf7ef;
+  --color-forest: #14463a;
+  --color-forest-dark: #0c2e26;
+  --color-tomato: #bc3b28;
+  --color-tomato-dark: #9c2f1f;
+  --color-saffron: #f2b134;
+  /* Darker than saffron, so filled stars stand out on white. */
+  --color-star: #b57a06;
+  --color-sage: #dcebdd;
+  --color-leaf: #1b5e32;
+  --color-peach: #fde3d3;
+  --color-butter: #fdf0c8;
+  --color-ink: #17211e;
+  --color-muted: #4d5c57;
+  --color-mist: #c4d6cd;
+  --color-line: rgb(20 70 58 / 14%);
+  --color-control: #8a9a94;
+
+  /* System fonts cover Hindi and Chinese, which the bundled fonts do not include. */
+  --font-sans:
+    'Manrope Variable', system-ui, 'Segoe UI', 'Nirmala UI', 'Microsoft YaHei', sans-serif;
+  --font-display: 'Playfair Display Variable', Georgia, 'Nirmala UI', 'Microsoft YaHei', serif;
+
+  --shadow-soft: 0 0.5rem 1.5rem rgb(20 70 58 / 8%);
+  --shadow-lift: 0 1.25rem 2.5rem rgb(20 70 58 / 18%);
+
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-rise: rise 0.4s ease-out both;
+
+  @keyframes float {
+    50% {
+      transform: translateY(-0.5rem);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+}

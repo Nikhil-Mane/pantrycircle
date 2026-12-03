@@ -1,0 +1,154 @@
+/* Pieces repeated across many screens. Anything used once is styled in its component. */
+@layer components {
+  /* Layout */
+  .page {
+    @apply mx-auto w-full max-w-[120rem] px-4 lg:px-6;
+  }
+
+  .card {
+    @apply rounded-3xl bg-white p-5 shadow-soft ring-1 ring-line sm:p-7;
+  }
+
+  /* A centred card for short forms, such as login. */
+  .form-card {
+    @apply mx-auto my-6 flex w-[calc(100%-2rem)] max-w-lg animate-rise flex-col gap-4 rounded-3xl bg-white p-5 shadow-lift ring-1 ring-line sm:my-12 sm:p-8;
+  }
+
+  /* Long forms use the page width, and their rows add columns as space allows. */
+  .form-card--wide {
+    @apply my-4 max-w-[calc(120rem-2rem)] shadow-soft sm:my-6;
+  }
+
+  /* Used by the "loading", "not found" and error screens. */
+  .message-card {
+    @apply mx-auto my-12 flex w-[calc(100%-2rem)] max-w-lg flex-col items-center gap-5 rounded-3xl bg-white px-6 py-12 text-center shadow-soft ring-1 ring-line;
+  }
+
+  /* Buttons */
+  .button {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-tomato px-6 py-3 text-center leading-tight font-bold text-white no-underline shadow-soft transition duration-200 hover:-translate-y-0.5 hover:bg-tomato-dark hover:shadow-lift disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0;
+  }
+
+  .button--outline {
+    @apply border-2 border-forest bg-transparent text-forest hover:bg-forest hover:text-white;
+  }
+
+  .chip-button {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full border-[1.5px] border-forest px-4 py-2 font-bold text-forest transition hover:bg-sage disabled:cursor-wait disabled:opacity-60 aria-pressed:bg-forest aria-pressed:text-white aria-pressed:hover:bg-forest-dark;
+  }
+
+  .link-button {
+    @apply text-forest underline underline-offset-2 hover:text-tomato disabled:opacity-60;
+  }
+
+  .badge {
+    @apply inline-block rounded-full bg-butter px-3 py-1 text-xs font-bold tracking-wide text-forest-dark;
+  }
+
+  .count-badge {
+    @apply ml-1.5 inline-block min-w-5 rounded-full bg-tomato px-1.5 text-center text-xs leading-5 text-white;
+  }
+
+  /* Header links. React Router adds "active" to the current page's link. */
+  .nav-link {
+    @apply flex items-center rounded-full px-4 py-2 text-left font-bold text-forest no-underline transition hover:bg-sage [&.active]:bg-forest [&.active]:text-white [&.active]:hover:bg-forest-dark;
+  }
+
+  /* Forms */
+  .form {
+    @apply flex flex-col gap-4;
+  }
+
+  .form-row {
+    @apply grid grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] items-start gap-4;
+  }
+
+  .form-links {
+    @apply flex flex-wrap justify-between gap-2 text-sm font-semibold;
+  }
+
+  /* Text boxes: ".input" for bare controls, and every control inside a ".field". */
+  .input,
+  .field input,
+  .field select,
+  .field textarea {
+    @apply w-full min-w-0 rounded-xl border-[1.5px] border-control bg-white px-3.5 py-2.5 text-ink transition;
+  }
+
+  .field {
+    @apply flex flex-col gap-1.5;
+  }
+
+  .field label {
+    @apply font-bold;
+  }
+
+  /* A field with a problem: red label, thick red border and a tinted box. */
+  .field:has([aria-invalid='true']) label {
+    @apply text-tomato-dark;
+  }
+
+  .field [aria-invalid='true'],
+  .input[aria-invalid='true'] {
+    @apply border-[2.5px] border-tomato bg-peach;
+  }
+
+  .field input[type='file'] {
+    @apply cursor-pointer text-sm file:mr-3 file:rounded-full file:border-0 file:bg-forest file:px-4 file:py-1.5 file:font-bold file:text-white;
+  }
+
+  .field__hint {
+    @apply text-sm text-muted;
+  }
+
+  .field__error {
+    @apply text-sm font-bold text-tomato-dark;
+  }
+
+  .required-mark {
+    @apply text-tomato;
+  }
+
+  .password-box {
+    @apply relative;
+  }
+
+  .field .password-box input {
+    @apply pr-13;
+  }
+
+  /* Some browsers add their own eye, which would make two. */
+  .password-box input::-ms-reveal {
+    display: none;
+  }
+
+  .password-box__toggle {
+    @apply absolute inset-y-0 right-1 grid w-11 place-items-center rounded-lg text-forest;
+  }
+
+  .password-box__toggle svg {
+    @apply size-5.5 fill-none stroke-current stroke-2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .checkbox {
+    @apply flex cursor-pointer items-center gap-2;
+  }
+
+  .checkbox input {
+    @apply size-4.5 shrink-0;
+  }
+
+  .alert {
+    @apply rounded-2xl px-4 py-3 font-bold;
+  }
+
+  .alert--error {
+    @apply bg-peach text-tomato-dark;
+  }
+
+  .alert--success {
+    @apply bg-sage text-forest-dark;
+  }
+}
